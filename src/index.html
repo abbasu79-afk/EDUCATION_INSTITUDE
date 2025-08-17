@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>শিখন - আপনার ডিজিটাল শিক্ষার সঙ্গী</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary: #7c3aed;
+        --accent: #8b5cf6;
+        --light: #f8fafc;
+        --dark: #1e293b;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --text: #334155;
+        --text-light: #64748b;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Hind Siliguri", "Segoe UI", sans-serif;
+      }
+
+      @import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap");
+
+      body {
+        background-color: #f1f5f9;
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 1rem 0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+      }
+
+      .logo i {
+        margin-right: 10px;
+        color: var(--accent);
+        font-size: 2rem;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        padding: 8px 12px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+      }
+
+      nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .auth-buttons button {
+        margin-left: 12px;
+        padding: 8px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .login-btn {
+        background-color: transparent;
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .login-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .register-btn {
+        background-color: var(--accent);
+        color: white;
+        box-shadow: 0 4px 6px rgba(124, 58, 237, 0.3);
+      }
+
+      .register-btn:hover {
+        background-color: var(--secondary);
+        transform: translateY(-2px);
+      }
+
+      .hero {
+        padding: 180px 0 100px;
+        text-align: center;
+        background: linear-gradient(
+          rgba(37, 99, 235, 0.03),
+          rgba(37, 99, 235, 0.02)
+        );
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+        font-weight: 800;
+      }
+
+      .hero p {
+        font-size: 1.25rem;
+        max-width: 700px;
+        margin: 0 auto 40px;
+        color: var(--text);
+      }
+
+      .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .cta-btn {
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .primary-btn {
+        background-color: var(--primary);
+        color: white;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+      }
+
+      .primary-btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-3px);
+      }
+
+      .secondary-btn {
+        background-color: white;
+        color: var(--primary);
+        border: 1px solid var(--primary);
+      }
+
+      .secondary-btn:hover {
+        background-color: rgba(37, 99, 235, 0.05);
+        transform: translateY(-3px);
+      }
+
+      .features {
+        padding: 100px 0;
+        background-color: white;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: var(--text-light);
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background-color: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        text-align: center;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+
+      .feature-icon {
+        font-size: 3.5rem;
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .form-container {
+        background-color: white;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 500px;
+        padding: 40px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: var(--text-light);
+      }
+
+      .form-title {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .form-title h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: var(--primary);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--dark);
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus {
+        border-color: var(--accent);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+      }
+
+      .submit-btn:hover {
+        background-color: var(--primary-dark);
+      }
+
+      .form-footer {
+        text-align: center;
+        margin-top: 20px;
+        color: var(--text-light);
+      }
+
+      .form-footer a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .dashboard {
+        display: none;
+        padding: 120px 0 50px;
+      }
+
+      .welcome-message {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 30px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .dashboard-card {
+        background-color: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .dashboard-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .dashboard-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+      }
+
+      .dashboard-card h3 i {
+        margin-right: 10px;
+        color: var(--accent);
+      }
+
+      .video-thumbnail {
+        width: 100%;
+        height: 180px;
+        background-color: #eee;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .video-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .play-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(255, 255, 255, 0.8);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--primary);
+        font-size: 1.5rem;
+      }
+
+      .leaderboard-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      .leaderboard-table th {
+        background-color: var(--primary);
+        color: white;
+        padding: 12px;
+        text-align: left;
+      }
+
+      .leaderboard-table td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .qa-section {
+        margin-top: 40px;
+      }
+
+      .ask-question {
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+      }
+
+      .question-input {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        resize: vertical;
+        min-height: 100px;
+        margin-bottom: 10px;
+      }
+
+      .questions-list {
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .question-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .answer-section {
+        margin-top: 15px;
+        padding-left: 20px;
+        border-left: 3px solid var(--accent);
+      }
+
+      footer {
+        background-color: var(--dark);
+        color: white;
+        padding: 50px 0 20px;
+      }
+
+      .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      @media (max-width: 768px) {
+        .header-container {
+          flex-direction: column;
+        }
+
+        nav ul {
+          margin-top: 20px;
+          justify-content: center;
+        }
+
+        .auth-buttons {
+          margin-top: 20px;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .cta-buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-container">
+        <a href="#" class="logo">
+          <i class="fas fa-graduation-cap"></i>
+          <span>শিখন</span>
+        </a>
+        <nav>
+          <ul>
+            <li>
+              <a href="#features"><i class="fas fa-star"></i> বিশেষ সুবিধা</a>
+            </li>
+            <li>
+              <a href="#courses"><i class="fas fa-book"></i> কোর্সসমূহ</a>
+            </li>
+            <li>
+              <a href="#about"><i class="fas fa-info-circle"></i> সম্পর্কে</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="auth-buttons">
+          <button class="login-btn" id="loginBtn">
+            <i class="fas fa-sign-in-alt"></i> লগইন
+          </button>
+          <button class="register-btn" id="registerBtn">
+            <i class="fas fa-user-plus"></i> রেজিস্টার
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <h1>আপনার শিক্ষার যাত্রা শুরু করুন</h1>
+        <p>
+          বাংলা ভাষায় সবচেয়ে সম্পূর্ণ শিক্ষামূলক প্ল্যাটফর্ম। ভিডিও লেকচার,
+          ইন্টারেক্টিভ কুইজ, মক টেস্ট এবং বিশেষজ্ঞদের সহায়তা সবই এক জায়গায়।
+        </p>
+        <div class="cta-buttons">
+          <a href="#" class="cta-btn primary-btn" id="heroRegisterBtn">
+            <i class="fas fa-user-plus"></i> বিনামূল্যে রেজিস্টার করুন
+          </a>
+          <a href="#" class="cta-btn secondary-btn">
+            <i class="fas fa-play"></i> ভিডিও দেখুন
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>আমাদের বিশেষ সুবিধাসমূহ</h2>
+          <p>
+            শিখন আপনাকে প্রদান করে সবচেয়ে কার্যকর এবং ইন্টারেক্টিভ শিক্ষার
+            অভিজ্ঞতা
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-video"></i>
+            </div>
+            <h3>ভিডিও লেকচার</h3>
+            <p>
+              বিষয়ভিত্তিক উচ্চমানের ভিডিও লেকচার যা আপনি যেকোনো সময় দেখতে পারবেন
+              এবং শিখতে পারবেন।
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <h3>লিডারবোর্ড</h3>
+            <p>
+              আপনার অগ্রগতি ট্র্যাক করুন এবং অন্যান্য শিক্ষার্থীদের সাথে
+              প্রতিযোগিতা করে নিজেকে উন্নত করুন।
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-question-circle"></i>
+            </div>
+            <h3>প্রশ্নোত্তর</h3>
+            <p>
+              যেকোনো প্রশ্ন জিজ্ঞাসা করুন এবং বিশেষজ্ঞ শিক্ষকদের কাছ থেকে সঠিক
+              উত্তর পান।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" id="registrationForm">
+      <div class="form-container">
+        <span class="close-btn" id="closeForm">&times;</span>
+        <div class="form-title">
+          <h2>একটি অ্যাকাউন্ট তৈরি করুন</h2>
+          <p>আপনার শিক্ষার যাত্রা শুরু করতে আজই রেজিস্টার করুন</p>
+        </div>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="fullName">পূর্ণ নাম</label>
+            <input type="text" id="fullName" required />
+          </div>
+          <div class="form-group">
+            <label for="email">ইমেইল ঠিকানা</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">পাসওয়ার্ড</label>
+            <input type="password" id="password" required />
+          </div>
+          <div class="form-group">
+            <label for="educationLevel">শিক্ষাগত স্তর</label>
+            <select id="educationLevel" required>
+              <option value="">নির্বাচন করুন</option>
+              <option value="school">স্কুল</option>
+              <option value="college">কলেজ</option>
+              <option value="university">বিশ্ববিদ্যালয়</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn">রেজিস্টার করুন</button>
+        </form>
+        <div class="form-footer">
+          ইতিমধ্যেই একটি অ্যাকাউন্ট আছে?
+          <a href="#" id="showLoginForm">লগইন করুন</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="loginForm">
+      <div class="form-container">
+        <span class="close-btn" id="closeLoginForm">&times;</span>
+        <div class="form-title">
+          <h2>আপনার অ্যাকাউন্টে লগইন করুন</h2>
+          <p>আপনার শিক্ষা অব্যাহত রাখতে লগইন করুন</p>
+        </div>
+        <form id="loginFormElement">
+          <div class="form-group">
+            <label for="loginEmail">ইমেইল ঠিকানা</label>
+            <input type="email" id="loginEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">পাসওয়ার্ড</label>
+            <input type="password" id="loginPassword" required />
+          </div>
+          <button type="submit" class="submit-btn">লগইন করুন</button>
+        </form>
+        <div class="form-footer">
+          আপনার কোন অ্যাকাউন্ট নেই?
+          <a href="#" id="showRegisterForm">একটি অ্যাকাউন্ট তৈরি করুন</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="dashboard" id="dashboard">
+      <div class="container">
+        <div class="welcome-message">
+          <h2>স্বাগতম, <span id="userName">শিক্ষার্থী</span>!</h2>
+          <p>আপনার আজকের শেখার লক্ষ্য অর্জনে শুরু করুন</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3><i class="fas fa-video"></i> রেকমেন্ডেড ভিডিও</h3>
+            <div class="video-thumbnail">
+              <img
+                src="https://via.placeholder.com/400x225"
+                alt="ভিডিও থাম্বনেইল"
+              />
+              <div class="play-icon">
+                <i class="fas fa-play"></i>
+              </div>
+            </div>
+            <div class="video-title">গণিতের মৌলিক ধারণা - অংশ ১</div>
+            <div class="video-meta">
+              <span>ডিউরেশন: 15:32</span>
+              <span>দেখা হয়েছে: 1.2K</span>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <h3><i class="fas fa-trophy"></i> লিডারবোর্ড</h3>
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>র‍্যাংক</th>
+                  <th>নাম</th>
+                  <th>পয়েন্ট</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>১</td>
+                  <td>আহমেদ রাফি</td>
+                  <td>১২৫০</td>
+                </tr>
+                <tr>
+                  <td>২</td>
+                  <td>সুমাইয়া ইসলাম</td>
+                  <td>১১৫০</td>
+                </tr>
+                <tr>
+                  <td>৩</td>
+                  <td>আপনি</td>
+                  <td>৯৮০</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="qa-section">
+          <div class="ask-question">
+            <h3>
+              <i class="fas fa-question-circle"></i> একটি প্রশ্ন জিজ্ঞাসা করুন
+            </h3>
+            <textarea
+              class="question-input"
+              placeholder="আপনার প্রশ্নটি এখানে লিখুন..."
+            ></textarea>
+            <button class="submit-btn">প্রশ্ন জমা দিন</button>
+          </div>
+
+          <div class="questions-list">
+            <h3><i class="fas fa-comments"></i> সাম্প্রতিক প্রশ্নসমূহ</h3>
+            <div class="question-item">
+              <div class="question-text">
+                বৃত্তের ক্ষেত্রফল নির্ণয়ের সূত্রটি কী?
+              </div>
+              <div class="answer-section">
+                <div class="answer-text">
+                  বৃত্তের ক্ষেত্রফল = πr², যেখানে r হল বৃত্তের ব্যাসার্ধ।
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-container">
+          <div>
+            <h3>শিখন</h3>
+            <p>বাংলা ভাষায় শিক্ষার সবচেয়ে বড় প্ল্যাটফর্ম</p>
+          </div>
+          <div>
+            <h3>লিংকসমূহ</h3>
+            <ul>
+              <li><a href="#">হোম</a></li>
+              <li><a href="#">কোর্সসমূহ</a></li>
+              <li><a href="#">প্রাইসিং</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">&copy; ২০২৩ শিখন - সকল অধিকার সংরক্ষিত</div>
+      </div>
+    </footer>
+
+    <script>
+      // DOM Elements
+      const registerBtn = document.getElementById("registerBtn");
+      const heroRegisterBtn = document.getElementById("heroRegisterBtn");
+      const loginBtn = document.getElementById("loginBtn");
+      const registrationForm = document.getElementById("registrationForm");
+      const loginForm = document.getElementById("loginForm");
+      const closeForm = document.getElementById("closeForm");
+      const closeLoginForm = document.getElementById("closeLoginForm");
+      const showLoginForm = document.getElementById("showLoginForm");
+      const showRegisterForm = document.getElementById("showRegisterForm");
+      const registerForm = document.getElementById("registerForm");
+      const loginFormElement = document.getElementById("loginFormElement");
+      const dashboard = document.getElementById("dashboard");
+      const userName = document.getElementById("userName");
+
+      // Show registration form
+      registerBtn.addEventListener("click", () => {
+        registrationForm.style.display = "flex";
+      });
+
+      heroRegisterBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        registrationForm.style.display = "flex";
+      });
+
+      // Show login form
+      loginBtn.addEventListener("click", () => {
+        loginForm.style.display = "flex";
+      });
+
+      // Close forms
+      closeForm.addEventListener("click", () => {
+        registrationForm.style.display = "none";
+      });
+
+      closeLoginForm.addEventListener("click", () => {
+        loginForm.style.display = "none";
+      });
+
+      // Switch between forms
+      showLoginForm.addEventListener("click", (e) => {
+        e.preventDefault();
+        registrationForm.style.display = "none";
+        loginForm.style.display = "flex";
+      });
+
+      showRegisterForm.addEventListener("click", (e) => {
+        e.preventDefault();
+        loginForm.style.display = "none";
+        registrationForm.style.display = "flex";
+      });
+
+      // Handle registration
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("fullName").value;
+
+        // Simple validation
+        if (
+          name &&
+          document.getElementById("email").value &&
+          document.getElementById("password").value
+        ) {
+          // In a real app, you would send this data to a server
+          userName.textContent = name.split(" ")[0]; // Show first name
+          registrationForm.style.display = "none";
+
+          // Hide hero and features, show dashboard
+          document.querySelector(".hero").style.display = "none";
+          document.querySelector(".features").style.display = "none";
+          dashboard.style.display = "block";
+
+          // Change header
+          document.querySelector("header").style.background = "white";
+          document.querySelector("header").style.boxShadow =
+            "0 2px 10px rgba(0,0,0,0.1)";
+          document.querySelector(".logo").style.color = "var(--primary)";
+          document.querySelectorAll("nav ul li a").forEach((a) => {
+            a.style.color = "var(--dark)";
+          });
+          document.querySelector(".auth-buttons").style.display = "none";
+        }
+      });
+
+      // Handle login
+      loginFormElement.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value;
+
+        // Simple validation
+        if (email && document.getElementById("loginPassword").value) {
+          // In a real app, you would verify credentials with a server
+          userName.textContent = email.split("@")[0]; // Show username from email
+          loginForm.style.display = "none";
+
+          // Hide hero and features, show dashboard
+          document.querySelector(".hero").style.display = "none";
+          document.querySelector(".features").style.display = "none";
+          dashboard.style.display = "block";
+
+          // Change header
+          document.querySelector("header").style.background = "white";
+          document.querySelector("header").style.boxShadow =
+            "0 2px 10px rgba(0,0,0,0.1)";
+          document.querySelector(".logo").style.color = "var(--primary)";
+          document.querySelectorAll("nav ul li a").forEach((a) => {
+            a.style.color = "var(--dark)";
+          });
+          document.querySelector(".auth-buttons").style.display = "none";
+        }
+      });
+
+      // Close modal when clicking outside
+      window.addEventListener("click", (e) => {
+        if (e.target === registrationForm) {
+          registrationForm.style.display = "none";
+        }
+        if (e.target === loginForm) {
+          loginForm.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
